@@ -1,0 +1,19 @@
+name: 'Deploy to S3'
+description: 'Deploy built website to S3 bucket'
+inputs:
+  bucket:
+    description: 'S3 Bucket name'
+    required: true
+  bucket-region:
+    description: 'AWS region of the S3 bucket'
+    required: false
+    default: 'us-east-1'
+  dist-folder:
+    description: 'Folder containing built website files'
+    required: true
+outputs:
+  website-url:
+    description: 'URL of the deployed website'
+runs:
+  using: docker
+  image: 'Dockerfile'
