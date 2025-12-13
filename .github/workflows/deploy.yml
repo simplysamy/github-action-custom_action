@@ -10,9 +10,13 @@ jobs:
       - name: Get code
         uses: actions/checkout@v4
       - name: Load & cache dependencies
+        id: cache-deps
         uses: ./.github/action/cached-deps 
         with:
           caching: 'false' # Disable caching for lint job
+      - name: Output information
+        run: |
+          echo "Used cache: ${{ steps.cache-deps.outputs.used-cache }}"
       - name: Lint code
         run: npm run lint
   test:
